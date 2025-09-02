@@ -1,0 +1,282 @@
+/* src/app/components/electoral-form/electoral-form.component.css */
+
+.electoral-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.header h2 {
+  color: #333;
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.select-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.select-container label {
+  font-weight: bold;
+  color: #333;
+}
+
+.acta-select {
+  padding: 8px 12px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  min-width: 250px;
+}
+
+.acta-select:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  min-height: 600px;
+}
+
+/* Left Panel - Image */
+.image-panel {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 20px;
+}
+
+.image-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Importante para el zoom */
+}
+
+.acta-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Cambiado de 'contain' a 'cover' para zoom */
+  object-position: center left; /* Enfoca el lado derecho donde están los votos */
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  transform: scale(1.0); /* Aplica zoom de 1.5x */
+  transform-origin: center ; /* El zoom se centra en el lado derecho */
+}
+
+/* Alternativa más específica para enfocar exactamente la sección de votos */
+.acta-image.zoom-votes {
+  object-fit: cover;
+  object-position: 75% 40%; /* Ajusta estos porcentajes para enfocar exactamente donde quieres */
+  transform: scale(2.2); /* Zoom más fuerte */
+  transform-origin: 75% 40%;
+}
+
+.no-image-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  color: #888;
+}
+
+/* Right Panel - Form */
+.form-panel {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 20px;
+}
+
+.info-section {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 4px 0;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.value {
+  color: #555;
+  text-align: right;
+}
+
+.candidates-section h3 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #007bff;
+}
+
+.candidate-grid {
+  margin-bottom: 20px;
+}
+
+.candidate-row {
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  align-items: center;
+  gap: 15px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.candidate-name {
+  font-weight: bold;
+  color: #333;
+}
+
+.vote-input {
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 14px;
+  width: 100%;
+}
+
+.vote-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
+
+.vote-summary {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  align-items: center;
+  gap: 15px;
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  font-weight: bold;
+  color: #333;
+}
+
+.summary-value {
+  text-align: center;
+  font-weight: bold;
+  color: #007bff;
+  background-color: white;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.action-section {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.grabar-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.grabar-btn:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.grabar-btn:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+.info-input {
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  min-width: 80px;
+  max-width: 120px;
+  text-align: right;
+  font-family: monospace;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .candidate-row, .summary-row {
+    grid-template-columns: 1fr 60px;
+    gap: 10px;
+  }
+  
+  .vote-input {
+    font-size: 12px;
+  }
+  
+  /* Ajustar zoom en móviles */
+  .acta-image {
+    transform: scale(1.8);
+  }
+
+  .info-input {
+    font-size: 12px;
+  }
+}

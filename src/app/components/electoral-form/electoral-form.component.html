@@ -1,0 +1,187 @@
+<!-- src/app/components/electoral-form/electoral-form.component.html -->
+<div class="electoral-container">
+  <!-- Header -->
+  <div class="header">
+    <h2>ACTA ELECTORAL DE ESCRUTINIO Y CÓMPUTO</h2>
+    <div class="select-container">
+      <label for="actaSelect">Select Actas</label>
+      <select id="actaSelect" (change)="onActaSeleccionada($event)" class="acta-select" [disabled]="isLoading || guardandoDatos">
+        <option value="">Seleccione un acta...</option>
+        <option *ngFor="let imagen of imagenesActas" [value]="imagen.id">
+         Acta {{imagen.id}} - Mesa {{imagen.mesa || imagen.mesa}}
+        </option>
+      </select>
+      
+      <!-- Loading indicator -->
+      <div *ngIf="isLoading" class="loading-indicator">
+        <span>Cargando...</span>
+      </div>
+      
+      <!-- Saving indicator -->
+      <div *ngIf="guardandoDatos" class="saving-indicator">
+        <span>Guardando datos...</span>
+      </div>
+      
+      <!-- Error message -->
+      <div *ngIf="error" class="error-message">
+        <span>{{error}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Left Panel - Image -->
+    <div class="image-panel">
+      <div class="image-container" *ngIf="imagenUrl && !isLoading; else noImage">
+        <img [src]="imagenUrl" alt="Acta Electoral" class="acta-image" 
+             (error)="imagenUrl = './assets/1.jpeg'">
+      </div>
+      <ng-template #noImage>
+        <div class="no-image-placeholder">
+          <div *ngIf="isLoading" class="loading-placeholder">
+            <p>Cargando imagen...</p>
+          </div>
+          <div *ngIf="!isLoading && !imagenUrl" class="select-placeholder">
+            <p>Seleccione acta </p>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Right Panel - Form -->
+    <div class="form-panel">
+      <!-- Info Section - Ahora con campos editables -->
+      <div class="info-section">
+        <div class="info-row">
+          <span class="label">UBICACIÓN:</span>
+          <input 
+            type="number" 
+            [(ngModel)]="ubicacionId"
+            (input)="onUbicacionChange(+$any($event.target).value)"
+            class="info-input"
+            min="0"
+            placeholder="111"
+            [disabled]="!actaSeleccionada || guardandoDatos">
+        </div>
+        
+        <div class="info-row">
+          <span class="label">MESA:</span>
+          <input 
+            type="text" 
+            [(ngModel)]="mesa"
+            (input)="onMesaChange($any($event.target).value)"
+            class="info-input"
+            placeholder="001"
+            [disabled]="!actaSeleccionada || guardandoDatos">
+        </div>
+        
+        <div class="info-row">
+          <span class="label">NÚMERO ELECTORES:</span>
+          <input 
+            type="number" 
+            [(ngModel)]="electoresHabilitados"
+            (input)="onElectoresHabilitadosChange(+$any($event.target).value)"
+            class="info-input"
+            min="0"
+            placeholder="250"
+            [disabled]="!actaSeleccionada || guardandoDatos">
+        </div>
+        
+        <div class="info-row">
+          <span class="label">NÚMERO PAPELETAS:</span>
+          <input 
+            type="number" 
+            [(ngModel)]="papeletas"
+            (input)="onPapeletasChange(+$any($event.target).value)"
+            class="info-input"
+            min="0"
+            placeholder="250"
+            [disabled]="!actaSeleccionada || guardandoDatos">
+        </div>
+        
+        <div class="info-row">
+          <span class="label">ELECTORES:</span>
+          <input 
+            type="number" 
+            [(ngModel)]="electores"
+            (input)="onElectoresChange(+$any($event.target).value)"
+            class="info-input"
+            min="0"
+            placeholder="245"
+            [disabled]="!actaSeleccionada || guardandoDatos">
+        </div>
+      </div>
+
+      <!-- Candidates Section -->
+      <div class="candidates-section">
+        <h3>PRESIDENTE/A</h3>
+        
+        <div class="candidate-grid">
+          <div *ngFor="let resultado of resultados; let i = index" class="candidate-row">
+            <span class="candidate-name">{{resultado.candidato}} (ID: {{i + 1}})</span>
+            <input 
+              type="number" 
+              [value]="resultado.votos"
+              (input)="onVotosChange(resultado.candidato, +$any($event.target).value)"
+              class="vote-input"
+              min="0"
+              placeholder="0"
+              [disabled]="!actaSeleccionada || guardandoDatos">
+          </div>
+        </div>
+
+        <!-- Vote Summary -->
+        <div class="vote-summary">
+          <div class="summary-row">
+            <span class="summary-label">VOTOS VÁLIDOS</span>
+            <span class="summary-value">{{votosValidos}}</span>
+          </div>
+          
+          <div class="summary-row">
+            <span class="summary-label">VOTOS BLANCOS</span>
+            <input 
+              type="number" 
+              [value]="votosBlancos"
+              (input)="onVotosBlancoChange(+$any($event.target).value)"
+              class="vote-input"
+              min="0"
+              placeholder="0"
+              [disabled]="!actaSeleccionada || guardandoDatos">
+          </div>
+          
+          <div class="summary-row">
+            <span class="summary-label">VOTOS NULOS</span>
+            <input 
+              type="number" 
+              [value]="votosNulos"
+              (input)="onVotosNulosChange(+$any($event.target).value)"
+              class="vote-input"
+              min="0"
+              placeholder="0"
+              [disabled]="!actaSeleccionada || guardandoDatos">
+          </div>
+        </div>
+
+        <!-- Action Section -->
+        <div class="action-section">
+          <!-- <button 
+            class="preview-btn" 
+            (click)="previsualizarDatos()"
+            [disabled]="!actaSeleccionada || guardandoDatos"
+            title="Ver datos que se enviarán">
+            PREVISUALIZAR
+          </button> -->
+          
+          <button 
+            class="grabar-btn" 
+            (click)="grabar()"
+            [disabled]="!actaSeleccionada || isLoading || guardandoDatos">
+            <span *ngIf="!guardandoDatos">GRABAR</span>
+            <span *ngIf="guardandoDatos">GUARDANDO...</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>  
+</div>
